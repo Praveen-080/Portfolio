@@ -27,12 +27,26 @@ function Index() {
     const prefersReducedMotion = window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = connection ? connection.saveData : false;
+    const cores = navigator.hardwareConcurrency || 4;
+    const memory = navigator.deviceMemory || 4;
+    const isLowEnd = saveData || cores <= 4 || memory <= 4;
     const body = document.body;
+    const isCoarsePointer = window.matchMedia
+      ? window.matchMedia("(pointer: coarse)").matches
+      : false;
+    const perfMode = prefersReducedMotion || isLowEnd;
+    const interactiveEffects = !perfMode && !isCoarsePointer;
     const cursor = document.getElementById("cursor");
     const ring = document.getElementById("cursor-ring");
     const progress = document.getElementById("progress");
     const nav = document.getElementById("nav");
     const canvas = document.getElementById("bg-canvas");
+
+    if (perfMode) {
+      body.classList.add("perf-reduce");
+    }
 
     let mx = 0;
     let my = 0;
@@ -55,7 +69,7 @@ function Index() {
         });
       }
     };
-    if (!prefersReducedMotion) {
+    if (interactiveEffects) {
       document.addEventListener("mousemove", onMove, { passive: true });
     }
 
@@ -68,17 +82,19 @@ function Index() {
       }
       ringRaf = requestAnimationFrame(animateRing);
     };
-    if (ring && !prefersReducedMotion) {
+    if (ring && interactiveEffects) {
       ringRaf = requestAnimationFrame(animateRing);
     }
 
     const hoverTargets = document.querySelectorAll("a,button,.proj-card,.sk-card,.dsa-stat,.edu-card");
     const onEnter = () => body.classList.add("cursor-hover");
     const onLeave = () => body.classList.remove("cursor-hover");
-    hoverTargets.forEach((el) => {
-      el.addEventListener("mouseenter", onEnter);
-      el.addEventListener("mouseleave", onLeave);
-    });
+    if (interactiveEffects) {
+      hoverTargets.forEach((el) => {
+        el.addEventListener("mouseenter", onEnter);
+        el.addEventListener("mouseleave", onLeave);
+      });
+    }
 
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".nav-links a");
@@ -150,7 +166,7 @@ function Index() {
       }
     }
 
-    const particleCount = prefersReducedMotion ? 0 : 40;
+    const particleCount = perfMode ? 0 : isCoarsePointer ? 16 : 40;
     let onVisibility = null;
     if (canvas && particleCount > 0) {
       ctx = canvas.getContext("2d");
@@ -160,7 +176,7 @@ function Index() {
 
       let isPaused = false;
       let lastFrameTime = 0;
-      const frameInterval = 1000 / 30;
+      const frameInterval = perfMode ? 1000 / 24 : 1000 / 60;
       onVisibility = () => {
         isPaused = document.hidden;
       };
@@ -189,6 +205,7 @@ function Index() {
       canvas.style.display = "none";
     }
 
+    const revealEls = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -204,17 +221,49 @@ function Index() {
       },
       { threshold: 0.1 }
     );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    if (perfMode) {
+      revealEls.forEach((el) => el.classList.add("visible"));
+    } else {
+      revealEls.forEach((el) => observer.observe(el));
+    }
 
     const cards = document.querySelectorAll(".proj-card");
+    const cardStates = new Map();
     const onCardMove = (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      e.currentTarget.style.setProperty("--mx", `${x}%`);
-      e.currentTarget.style.setProperty("--my", `${y}%`);
+      const card = e.currentTarget;
+      const state = cardStates.get(card) || { raf: 0, lastEvent: null };
+      state.lastEvent = e;
+      if (!state.raf) {
+        state.raf = requestAnimationFrame(() => {
+          const evt = state.lastEvent;
+          if (!evt) {
+            state.raf = 0;
+            return;
+          }
+          const rect = card.getBoundingClientRect();
+          const x = ((evt.clientX - rect.left) / rect.width) * 100;
+          const y = ((evt.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty("--mx", `${x}%`);
+          card.style.setProperty("--my", `${y}%`);
+          state.raf = 0;
+        });
+      }
+      cardStates.set(card, state);
     };
-    cards.forEach((card) => card.addEventListener("mousemove", onCardMove));
+    const onCardLeave = (e) => {
+      const card = e.currentTarget;
+      card.style.removeProperty("--mx");
+      card.style.removeProperty("--my");
+      const state = cardStates.get(card);
+      if (state && state.raf) cancelAnimationFrame(state.raf);
+      cardStates.delete(card);
+    };
+    if (interactiveEffects) {
+      cards.forEach((card) => {
+        card.addEventListener("mousemove", onCardMove);
+        card.addEventListener("mouseleave", onCardLeave);
+      });
+    }
 
     const tiltCards = document.querySelectorAll(".tilt");
     const tiltStates = new Map();
@@ -253,11 +302,13 @@ function Index() {
     const onTiltEnter = (e) => {
       e.currentTarget.style.transition = "transform 0.15s ease";
     };
-    tiltCards.forEach((card) => {
-      card.addEventListener("mousemove", onTiltMove);
-      card.addEventListener("mouseleave", onTiltLeave);
-      card.addEventListener("mouseenter", onTiltEnter);
-    });
+    if (interactiveEffects) {
+      tiltCards.forEach((card) => {
+        card.addEventListener("mousemove", onTiltMove);
+        card.addEventListener("mouseleave", onTiltLeave);
+        card.addEventListener("mouseenter", onTiltEnter);
+      });
+    }
 
     return () => {
       document.removeEventListener("mousemove", onMove);
@@ -272,13 +323,20 @@ function Index() {
       if (cursorRaf) cancelAnimationFrame(cursorRaf);
       if (canvasRaf) cancelAnimationFrame(canvasRaf);
       observer.disconnect();
-      cards.forEach((card) => card.removeEventListener("mousemove", onCardMove));
+      body.classList.remove("perf-reduce");
+      cards.forEach((card) => {
+        card.removeEventListener("mousemove", onCardMove);
+        card.removeEventListener("mouseleave", onCardLeave);
+      });
       tiltCards.forEach((card) => {
         card.removeEventListener("mousemove", onTiltMove);
         card.removeEventListener("mouseleave", onTiltLeave);
         card.removeEventListener("mouseenter", onTiltEnter);
       });
       tiltStates.forEach((state) => {
+        if (state.raf) cancelAnimationFrame(state.raf);
+      });
+      cardStates.forEach((state) => {
         if (state.raf) cancelAnimationFrame(state.raf);
       });
     };
