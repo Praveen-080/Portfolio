@@ -13,7 +13,7 @@ export default function Education() {
             <div className="edu-year">2022 – 2026</div>
             <div className="edu-title">B.E. Computer Science &amp; Engineering</div>
             <div className="edu-sub">Nandha Engineering College</div>
-            <div className="edu-badge mb-green">CGPA 8.0 / 10</div>
+            <div className="edu-badge mb-green">CGPA 8.045 / 10</div>
           </div>
           <div className="edu-card reveal rd4">
             <div className="edu-year" style={{ background: 'rgba(91,164,255,0.1)', borderColor: 'rgba(91,164,255,0.2)', color: 'var(--a4)' }}>2026</div>
