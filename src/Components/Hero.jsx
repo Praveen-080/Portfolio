@@ -34,7 +34,7 @@ export default function Hero() {
             <button className="btn-primary">View Projects <span className="btn-icon">→</span></button>
             <a
               className="btn-ghost"
-              href="https://drive.google.com/file/d/1S1AsI56wxG5R5bVGlkVtHZV01xuGUkI7/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1qbfzwmhxDRdgpdkYOFZhSczthY0YVTDS/view?usp=drive_link"
               target="_blank"
               rel="noreferrer"
             >
@@ -59,9 +59,9 @@ export default function Hero() {
               <span className="t-line">&nbsp;&nbsp;<span className="t-key">"specialization"</span>: [<span className="t-str">"WebGL"</span>, <span className="t-str">"AR Applications"</span>],</span>
               <span className="t-line">&nbsp;&nbsp;<span className="t-key">"status"</span>: <span className="t-str">"Open to Work"</span>,</span>
               <span className="t-line">&nbsp;&nbsp;<span className="t-key">"location"</span>: <span className="t-str">"Erode, Tamil Nadu"</span>,</span>
-              <span className="t-line">&nbsp;&nbsp;<span className="t-key">"cgpa"</span>: <span className="t-str">"8.0/10"</span>,</span>
+              <span className="t-line">&nbsp;&nbsp;<span className="t-key">"cgpa"</span>: <span className="t-str">"8.045/10"</span>,</span>
               <span className="t-line">&nbsp;&nbsp;<span className="t-key">"projects"</span>: <span className="t-str">"10+ completed"</span>,</span>
-              <span className="t-line">&nbsp;&nbsp;<span className="t-key">"leetcode"</span>: <span className="t-str">"150+ problems solved"</span></span>
+              <span className="t-line">&nbsp;&nbsp;<span className="t-key">"leetcode"</span>: <span className="t-str">"250+ problems solved"</span></span>
               <span className="t-line" style={{ color: 'var(--b3)' }}>{'}'}</span>
               <span className="t-line" style={{ marginTop: 8 }}><span className="t-prompt">❯</span> <span className="t-cursor"></span></span>
             </div>

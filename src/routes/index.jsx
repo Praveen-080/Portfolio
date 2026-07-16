@@ -36,10 +36,11 @@ function Index() {
     const isCoarsePointer = window.matchMedia
       ? window.matchMedia("(pointer: coarse)").matches
       : false;
+    const hoverCapable = window.matchMedia
+      ? window.matchMedia("(hover: hover)").matches
+      : true;
     const perfMode = prefersReducedMotion || isLowEnd;
-    const interactiveEffects = !perfMode && !isCoarsePointer;
-    const cursor = document.getElementById("cursor");
-    const ring = document.getElementById("cursor-ring");
+    const interactiveEffects = !perfMode && !isCoarsePointer && hoverCapable;
     const progress = document.getElementById("progress");
     const nav = document.getElementById("nav");
     const canvas = document.getElementById("bg-canvas");
@@ -50,54 +51,21 @@ function Index() {
 
     let mx = 0;
     let my = 0;
-    let rx = 0;
-    let ry = 0;
-    let ringRaf = 0;
     let canvasRaf = 0;
-    let cursorRaf = 0;
     let lastScrollY = 0;
     let scrollTicking = false;
 
-    const onMove = (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      if (cursor && !cursorRaf) {
-        cursorRaf = requestAnimationFrame(() => {
-          cursor.style.left = `${mx}px`;
-          cursor.style.top = `${my}px`;
-          cursorRaf = 0;
-        });
-      }
-    };
-    if (interactiveEffects) {
-      document.addEventListener("mousemove", onMove, { passive: true });
-    }
-
-    const animateRing = () => {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      if (ring) {
-        ring.style.left = `${rx}px`;
-        ring.style.top = `${ry}px`;
-      }
-      ringRaf = requestAnimationFrame(animateRing);
-    };
-    if (ring && interactiveEffects) {
-      ringRaf = requestAnimationFrame(animateRing);
-    }
-
     const hoverTargets = document.querySelectorAll("a,button,.proj-card,.sk-card,.dsa-stat,.edu-card");
-    const onEnter = () => body.classList.add("cursor-hover");
-    const onLeave = () => body.classList.remove("cursor-hover");
-    if (interactiveEffects) {
-      hoverTargets.forEach((el) => {
-        el.addEventListener("mouseenter", onEnter);
-        el.addEventListener("mouseleave", onLeave);
-      });
-    }
+    const onEnter = () => {};
+    const onLeave = () => {};
 
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".nav-links a");
+    let sectionTops = [];
+    const refreshSectionTops = () => {
+      sectionTops = Array.from(sections).map((s) => ({ id: s.id, top: s.offsetTop }));
+    };
+    refreshSectionTops();
     const onScroll = () => {
       lastScrollY = window.scrollY;
       if (scrollTicking) return;
@@ -112,8 +80,8 @@ function Index() {
           nav.classList.toggle("scrolled", lastScrollY > 50);
         }
         let active = "";
-        sections.forEach((s) => {
-          if (lastScrollY >= s.offsetTop - 130) active = s.id;
+        sectionTops.forEach((s) => {
+          if (lastScrollY >= s.top - 130) active = s.id;
         });
         navLinks.forEach((a) => {
           a.style.color = a.getAttribute("href") === `#${active}` ? "var(--tx)" : "";
@@ -122,6 +90,7 @@ function Index() {
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", refreshSectionTops, { passive: true });
     onScroll();
 
     let ctx = null;
@@ -166,7 +135,7 @@ function Index() {
       }
     }
 
-    const particleCount = perfMode ? 0 : isCoarsePointer ? 16 : 40;
+    const particleCount = perfMode ? 0 : isCoarsePointer ? 12 : 24;
     let onVisibility = null;
     if (canvas && particleCount > 0) {
       ctx = canvas.getContext("2d");
@@ -176,7 +145,7 @@ function Index() {
 
       let isPaused = false;
       let lastFrameTime = 0;
-      const frameInterval = perfMode ? 1000 / 24 : 1000 / 60;
+      const frameInterval = perfMode ? 1000 / 20 : 1000 / 30;
       onVisibility = () => {
         isPaused = document.hidden;
       };
@@ -311,16 +280,10 @@ function Index() {
     }
 
     return () => {
-      document.removeEventListener("mousemove", onMove);
-      hoverTargets.forEach((el) => {
-        el.removeEventListener("mouseenter", onEnter);
-        el.removeEventListener("mouseleave", onLeave);
-      });
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", refreshSectionTops);
       window.removeEventListener("resize", resizeCanvas);
       if (onVisibility) document.removeEventListener("visibilitychange", onVisibility);
-      if (ringRaf) cancelAnimationFrame(ringRaf);
-      if (cursorRaf) cancelAnimationFrame(cursorRaf);
       if (canvasRaf) cancelAnimationFrame(canvasRaf);
       observer.disconnect();
       body.classList.remove("perf-reduce");
@@ -344,8 +307,6 @@ function Index() {
 
   return (
     <div className="portfolio-root">
-      <div id="cursor"></div>
-      <div id="cursor-ring"></div>
       <div id="progress"></div>
       <div className="grain"></div>
       <canvas id="bg-canvas"></canvas>

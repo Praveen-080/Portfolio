@@ -11,7 +11,7 @@ export default function Contact() {
             <a href="mailto:praveenm0827@gmail.com" className="ctbtn ctbtn-main">Send Email ✉️</a>
             <a href="https://www.linkedin.com/in/praveen-m-148b652a2" className="ctbtn ctbtn-out">LinkedIn</a>
             <a href="https://github.com/praveen-080" className="ctbtn ctbtn-out">GitHub</a>
-            <a href="https://drive.google.com/file/d/1S1AsI56wxG5R5bVGlkVtHZV01xuGUkI7/view?usp=drive_link" className="ctbtn ctbtn-out">Resume PDF</a>
+            <a href="https://drive.google.com/file/d/1qbfzwmhxDRdgpdkYOFZhSczthY0YVTDS/view?usp=drive_link" className="ctbtn ctbtn-out">Resume PDF</a>
           </div>
         </div>
       </section>

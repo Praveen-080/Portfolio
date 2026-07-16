@@ -57,7 +57,6 @@ export default function Projects() {
           <div className="proj-card reveal rd1">
             <div className="proj-meta">
               <div className="proj-badges"><span className="pbadge pb-wip">⚡ Building</span></div>
-              <div className="plinks"><a href="#" className="plink">&lt;/&gt;</a></div>
             </div>
             <div className="proj-num">03</div>
             <div className="proj-title"> Smart Inventory Management System — IoT</div>

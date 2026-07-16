@@ -95,7 +95,6 @@ export default function Skills() {
               <div className="sw-item"><span className="sw-label">PostgreSQL / MongoDB</span><div className="sw-bar"><div className="sw-fill" data-w="75" style={{ background: 'linear-gradient(90deg,var(--a2),#6ee7b7)' }}></div></div><span className="sw-pct">75%</span></div>
               <div className="sw-item"><span className="sw-label">Unity Netcode</span><div className="sw-bar"><div className="sw-fill" data-w="55" style={{ background: 'linear-gradient(90deg,var(--unity),var(--a4))' }}></div></div><span className="sw-pct">55%</span></div>
               <div className="sw-item"><span className="sw-label">Git &amp; CI/CD</span><div className="sw-bar"><div className="sw-fill" data-w="88" style={{ background: 'linear-gradient(90deg,var(--a2),#6ee7b7)' }}></div></div><span className="sw-pct">88%</span></div>
-              <div className="sw-item"><span className="sw-label">Docker</span><div className="sw-bar"><div className="sw-fill" data-w="60" style={{ background: 'linear-gradient(90deg,var(--a4),#93c5fd)' }}></div></div><span className="sw-pct">60%</span></div>
             </div>
             <div className="lang-row" style={{ marginTop: '1.4rem' }}>
               <span className="lang-tag">Java</span>
