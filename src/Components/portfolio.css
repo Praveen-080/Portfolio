@@ -117,7 +117,7 @@ nav.scrolled{background:rgba(6,6,14,0.85);backdrop-filter:blur(32px) saturate(18
 .portrait-shell::before{content:'';position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 50% 12%, rgba(255,255,255,0.08), transparent 45%),linear-gradient(180deg,rgba(10,10,22,0.35),rgba(10,10,22,0.1));z-index:0;}
 .portrait-shell::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(6,6,14,0.28) 100%);z-index:2;pointer-events:none;}
 .portrait-ring{position:absolute;inset:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);box-shadow:0 0 0 1px rgba(157,123,255,0.12),0 0 40px rgba(157,123,255,0.12) inset;z-index:1;}
-.profile-photo{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;filter:saturate(1.02) contrast(1.02) brightness(0.98);transform:none;transform-origin:center;clip-path:none;padding:0;}
+.profile-photo{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;filter:saturate(1.02) contrast(1.02) brightness(0.98);transform:scale(1.08);transform-origin:center;clip-path:none;padding:0;}
 .portrait-badge{position:absolute;right:18px;bottom:18px;z-index:3;font-family:var(--fm);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--tx);padding:8px 12px;border-radius:999px;background:rgba(10,10,22,0.72);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(14px);}
 .profile-card{position:relative;width:min(100%,420px);background:linear-gradient(180deg,rgba(10,10,22,0.95),rgba(10,10,22,0.8));border:1px solid var(--b2);border-radius:28px;overflow:hidden;backdrop-filter:blur(24px);box-shadow:0 28px 80px rgba(0,0,0,0.45),0 0 0 1px var(--b1);padding:1.35rem 1.3rem 1.2rem;}
 .profile-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(157,123,255,0.08),transparent 35%,rgba(46,232,165,0.06) 100%);pointer-events:none;}
@@ -423,9 +423,6 @@ body.perf-reduce *{animation:none !important;transition:none !important;}
   .hero-actions{gap:8px;}
   .btn-primary,.btn-ghost{width:100%;justify-content:center;}
   .btn-link{padding:10px 12px;}
-  .hero-right{width:100%;}
-  .portrait-shell{padding:12px;}
-  .profile-photo{object-position:50% 24%;}
   .hero-right{width:100%;}
   .portrait-shell{border-radius:50%;padding:12px;}
   .portrait-shell::before{inset:10px;border-radius:50%;}
